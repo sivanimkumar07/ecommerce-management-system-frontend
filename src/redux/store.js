@@ -1,31 +1,9 @@
 
-import { createSlice } from '@reduxjs/toolkit'
+import { configureStore } from '@reduxjs/toolkit'
+import authReducer from './slices/authSlice'
 
-const initialState = {
-    user: null,
-    accessToken: null,
-    isAuthenticated: false,
-}
-
-const authSlice = createSlice({
-    name: 'auth',
-    initialState,
-
-    reducers: {
-        loginSuccess: (state, action) => {
-            state.user = action.payload.user
-            state.accessToken = action.payload.access
-            state.isAuthenticated = true
-        },
-
-        logout: (state) => {
-            state.user = null
-            state.accessToken = null
-            state.isAuthenticated = false
-        },
+export const store = configureStore({
+    reducer: {
+        auth: authReducer,
     },
 })
-
-export const { loginSuccess, logout } = authSlice.actions
-
-export default authSlice.reducer
